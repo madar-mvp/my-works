@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة إدارة المصروفات | مدار</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="madar.css">
+<style>
+:root{--c:#24212b;--s:#ffd84a}
+.b{display:grid;grid-template-columns:150px 1fr 150px;gap:14px;align-items:center;padding:7px 0}
+.t{height:34px;background:#fff8;border-radius:4px;position:relative}.t i{position:absolute;inset:0 0 0 auto;background:#24212b;border-radius:4px}.t.o i{background:#d3122a}
+.t u{position:absolute;top:-5px;bottom:-5px;width:4px;background:#24212b}
+form{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:12px;align-items:end;margin-bottom:26px}label{font-size:14px}
+@media(max-width:700px){.b{grid-template-columns:1fr auto}.b .t{grid-column:1/3;grid-row:2;height:26px}form{grid-template-columns:1fr 1fr}form label:nth-child(3){grid-column:1/3}form button{grid-column:1/3}}
+</style></head><body>
+<main><section class="hero"><div class="w"><div class="head"><div><h1 id="h"></h1><small id="d"></small></div><div class="big" id="n"></div></div><div id="g"></div></div></section>
+<section class="w sec"><h2 style="margin-bottom:12px">إضافة مصروف</h2><form id="f"><label for="a">المبلغ بالريال<input id="a" type="number" inputmode="decimal" min="1" step="0.01" required></label><label for="c">البند<select id="c"></select></label><label for="o">الوصف<input id="o" maxlength="60" placeholder="مثال: أحبار طابعة"></label><button class="p">إضافة</button></form><div class="bar"><h2>آخر المصروفات</h2><button id="cp">نسخ للإكسل</button></div><div id="rows"></div></section></main>
+<script src="madar.js"></script>
+<script>{
+const C=[['الرواتب',40000],['الإيجار',12000],['المشتريات',12000],['التسويق',4000],['الوقود والصيانة',3000],['الكهرباء والإنترنت',2500]];
+start({key:'madar-expenses',name:'لوحة إدارة المصروفات',
+seed:()=>({l:[[2,3400,'مواد تغليف'],[4,850,'صيانة سيارة التوصيل'],[3,900,'تصوير منتجات'],[5,1850,'فاتورة الكهرباء والإنترنت'],[2,10800,'بضاعة من المورّد'],[4,1750,'وقود'],[1,12000,'إيجار الشهر'],[0,38000,'رواتب الموظفين']]}),
+draw(){const s=C.map((_,i)=>S.l.filter(x=>x[0]==i).reduce((a,x)=>a+x[1],0)),t=s.reduce((a,b)=>a+b,0),lim=C.reduce((a,x)=>a+x[1],0),over=C.filter((x,i)=>s[i]>x[1]);
+$('h').textContent=over.length?'تجاوزت الميزانية: '+over.map(x=>x[0]).join('، '):'كل البنود ضمن الميزانية';$('d').textContent='مصروفات هذا الشهر من ميزانية '+nf(lim)+' ريال، بيانات تجريبية';$('n').innerHTML=nf(t)+'<i>ريال</i>';
+$('g').innerHTML=C.map(([n,m],i)=>{const o=s[i]>m,k=Math.max(s[i],m);return`<div class="b"><b>${n}</b><div class="t ${o?'o':''}"><i style="width:${s[i]/k*100}%"></i>${o?`<u style="right:${m/k*100}%"></u>`:''}</div><span class="m ${o?'red':''}">${nf(s[i])} / ${nf(m)}</span></div>`}).join('');
+$('rows').innerHTML=S.l.map((x,i)=>`<div class="row"><div><b>${esc(x[2])}</b><small>${C[x[0]][0]}</small></div><div class="m">${nf(x[1])} ريال</div><button data-x="${i}">حذف</button></div>`).join('')}});
+$('c').innerHTML=C.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');$('c').value=2;
+$('f').onsubmit=e=>{e.preventDefault();const a=+$('a').value,c=+$('c').value;if(!(a>0))return;act('أُضيف المصروف',()=>S.l.unshift([c,a,$('o').value.trim()||C[c][0]]));$('f').reset();$('c').value=c};
+$('rows').onclick=e=>{const i=e.target.dataset.x;if(i)act('حُذف المصروف',()=>S.l.splice(i,1))};
+$('cp').onclick=()=>copy([['البند','الوصف','المبلغ'],...S.l.map(x=>[C[x[0]][0],/^[=+@-]/.test(x[2])?"'"+x[2]:x[2],x[1]])].map(r=>r.join('\t')).join('\n'),'نُسخ الجدول، الصقه في إكسل');
+}</script></body></html>

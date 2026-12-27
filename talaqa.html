@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة طلاقة | مدار</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="madar.css">
+<style>
+:root{--c:#0f6a57;--s:#ffc845}
+.book{background:#fffdf5;border-radius:6px 16px 16px 6px;padding:clamp(18px,3vw,34px);border-bottom:8px solid #d99a10;font-size:clamp(21px,2.8vw,29px);line-height:2.15;font-weight:600}
+.book span{padding:3px 6px;border-radius:8px}.ok{background:#d6f3e1;color:#17683a}.err{background:#ffe0d0;color:#a93406;text-decoration:underline wavy}.miss{background:#ffdbe6;color:#a81549;text-decoration:line-through}.cur{box-shadow:0 0 0 3px #0f6a57}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.st b{display:block;font-size:30px;line-height:1.2}
+.lv{height:14px;background:#e6ebe9;border-radius:9px;flex:1 1 160px}.lv i{display:block;height:100%;border-radius:9px;background:#0f6a57}.lv.r i{background:#e0182d}
+</style></head><body>
+<main><section class="hero"><div class="w"><div class="head"><div><h1>الطفل يقرأ، واللوحة تصحّح كلمة كلمة</h1><small>قصة: العصفور الصغير، بيانات تجريبية</small></div><div class="bts"><button class="p" id="demo">شغّل التجربة</button><button id="mic">اقرأ بصوتك</button></div></div><div class="book" id="g"></div><div class="st"><div><b id="s1">0</b>كلمة صحيحة في الدقيقة</div><div><b id="s2">0%</b>الدقة</div><div><b id="s3">0</b>أخطاء</div></div><p id="live" role="status" style="margin-top:10px;font-weight:600">الأخضر صحيح، والبرتقالي خطأ، والوردي كلمة متروكة</p></div></section>
+<section class="w sec"><h2 style="margin-bottom:12px" id="t"></h2><div id="rows"></div></section></main>
+<script src="madar.js"></script>
+<script>{
+const W='في صَباحٍ جَميلٍ خَرَجَ عُصفورٌ صَغيرٌ مِنْ عُشِّهِ. طارَ فَوقَ الشَّجَرَةِ وَنَظَرَ إلى الحَديقَةِ. رَأى زَهرَةً حَمراءَ وَفَراشَةً مُلَوَّنَةً. فَرِحَ العُصفورُ وَغَرَّدَ بِصَوتٍ عالٍ.'.split(' ');
+const norm=s=>s.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A]/g,'');
+const R=W.map(norm);
+function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=c}return p[b.length]}
+const sim=(a,b)=>a&&b?1-lev(a,b)/Math.max(a.length,b.length):0;
+function align(h){const s=W.map(()=>'');let p=0;for(const w of h){if(p>=R.length)break;let k=-1,m=0;for(let j=p;j<Math.min(R.length,p+4);j++){const v=sim(R[j],w);if(v>=.78&&v>m){m=v;k=j}}if(k>=0){for(let j=p;j<k;j++)s[j]='miss';s[k]='ok';p=k+1}else if(sim(R[p],w)>=.4)s[p++]='err'}return[s,p]}
+let s=W.map(()=>''),p=-1,t0=0,iv,rec,on=false;
+function paint(){$('g').innerHTML=W.map((w,i)=>`<span class="${s[i]} ${on&&i==p?'cur':''}">${w}</span>`).join(' ');const ok=s.filter(x=>x=='ok').length,n=s.filter(Boolean).length,m=(Date.now()-t0)/6e4;$('s1').textContent=t0&&m>.04?Math.round(ok/m):0;$('s2').textContent=(n?Math.round(ok/n*100):0)+'%';$('s3').textContent=n-ok}
+function hear(h){[s,p]=align(h);paint();if(p>=W.length)stop()}
+function stop(){if(!on)return;on=false;clearInterval(iv);if(rec){const r=rec;rec=null;try{r.stop()}catch{}}paint();$('demo').textContent='شغّل التجربة';$('mic').textContent='اقرأ بصوتك';const w=W.filter((_,i)=>s[i]=='err'||s[i]=='miss').map(x=>x.replace(/\./g,''));$('live').textContent=w.length?'كلمات تحتاج تدريباً: '+w.join('، '):s.some(Boolean)?'قراءة ممتازة':'لم تُسمع قراءة، جرّب مرة ثانية'}
+function go(){on=true;s=W.map(()=>'');p=0;t0=Date.now();paint()}
+$('demo').onclick=()=>{if(on)return stop();go();$('demo').textContent='إيقاف';$('live').textContent='طفل افتراضي يقرأ مع أخطاء شائعة';let i=0;const h=[];iv=setInterval(()=>{if(i>=R.length)return stop();if(i==5)h.push(R[i].slice(0,-2)+'ت');else if(i!=16)h.push(R[i]);i++;hear(h)},800)};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('mic').onclick=()=>{if(on)return stop();if(!SR)return toast('المتصفح لا يدعم التعرف على الصوت، جرّب كروم');rec=new SR();rec.lang='ar-SA';rec.continuous=true;rec.interimResults=true;rec.onresult=e=>hear([...e.results].map(r=>r[0].transcript).join(' ').split(/\s+/).map(norm).filter(Boolean));rec.onerror=()=>{stop();$('live').textContent='تعذّر استخدام المايك، اسمح به أو شغّل التجربة'};rec.onend=()=>{if(rec)stop()};try{rec.start();go();$('mic').textContent='إنهاء القراءة';$('live').textContent='اقرأ النص الآن بصوت واضح'}catch{toast('تعذّر تشغيل المايك')}};
+start({key:'madar-talaqa',name:'لوحة طلاقة',seed:()=>({l:[['حمد',34],['نورة',78],['جاسر',52],['مريم',66],['خليل',39],['العنود',84],['سعود',61],['فاطمة',47]]}),draw(){const l=[...S.l].sort((a,b)=>a[1]-b[1]);$('t').textContent='طلاب يحتاجون مساعدة الآن: '+l.filter(x=>x[1]<45).length;$('rows').innerHTML=l.map(([n,w])=>`<div class="row"><div><b>${n}</b><small>${w<45?'يحتاج مساعدة':w<60?'يحتاج متابعة':'متمكن'}</small></div><div class="lv ${w<45?'r':''}"><i style="width:${w}%"></i></div><div class="m">${w} كلمة/دقيقة</div></div>`).join('')}});
+$('reset').addEventListener('click',()=>{stop();s=W.map(()=>'');t0=0;paint()});
+paint();
+}</script></body></html>

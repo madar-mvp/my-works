@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المحل | مدار</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="madar.css">
+<style>
+:root{--c:#b63d00;--s:#ffd9a8}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:0 14px}
+.it{border:0;border-radius:0;padding:10px 0 0;border-bottom:12px solid #8a4b1f;display:flex;flex-direction:column;align-items:center;justify-content:end;min-height:190px;font-weight:600}
+.box{width:min(84px,80%);height:104px;border-radius:8px 8px 3px 3px;background:#fff;position:relative;overflow:hidden;margin-top:6px}
+.box i{position:absolute;inset:auto 0 0;background:var(--k)}.box b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:#16233a}
+.low{color:#b00020}.low .box{box-shadow:0 0 0 4px #e0182d}
+@media(max-width:640px){.shelf{grid-template-columns:repeat(2,1fr)}.it{min-height:170px}}
+</style></head><body>
+<main><section class="hero"><div class="w"><div class="head"><div><h1>مبيعات اليوم</h1><small id="d"></small></div><div class="big" id="n"></div></div><div class="shelf" id="g"></div></div></section>
+<section class="w sec"><div class="bar"><h2 id="t"></h2><button class="p" id="ord">نسخ طلب المورّد</button></div><p style="margin-bottom:12px">اضغط المنتج على الرف لتسجيل بيعة.</p><div id="rows"></div></section></main>
+<script src="madar.js"></script>
+<script>{
+const K=['#f2a516','#8a4b1f','#4f9a3f','#e0412b','#5aa9e6','#c98bdb','#2fae74','#d9324a','#7a8b99','#f0b860'];
+start({key:'madar-shop',name:'لوحة المحل',
+seed:()=>({l:[['قهوة عربية',45,18,24],['تمر سكري',38,6,20],['زيت زيتون',52,14,20],['عسل سدر',120,3,12],['ماء ورد',15,20,24],['بخور',65,9,15],['هيل',48,4,20],['زعفران',35,11,15],['دلة',95,5,8],['سمن بلدي',70,8,12]].map(([n,p,q,m],i)=>({n,p,q,m,s:[4,6,2,3,1,2,5,1,0,2][i]}))}),
+draw(){const low=S.l.filter(x=>x.q<=x.m*.34);$('d').textContent=today+'، بيانات تجريبية';$('n').innerHTML=nf(S.l.reduce((a,x)=>a+x.s*x.p,0))+'<i>ريال</i>';
+$('g').innerHTML=S.l.map((x,i)=>`<button class="it ${low.includes(x)?'low':''}" data-i="${i}" ${x.q?'':'disabled'}>${x.n}<small>${x.p} ريال</small><span class="box" style="--k:${K[i]}"><i style="height:${Math.min(100,x.q/x.m*100)}%"></i><b>${x.q}</b></span></button>`).join('');
+$('t').textContent=low.length?'منتجات قاربت تخلص: '+low.length:'المخزون كافٍ';
+$('rows').innerHTML=[...S.l].sort((a,b)=>a.q/a.m-b.q/b.m).map(x=>`<div class="row"><div><b>${x.n}</b><small>بيع اليوم: ${x.s}</small></div><div class="m ${low.includes(x)?'red':''}">باقي ${x.q} من ${x.m}</div><button data-r="${S.l.indexOf(x)}" ${x.q>=x.m?'disabled style="opacity:.4"':''}>تعبئة الرف</button></div>`).join('')}});
+$('g').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=S.l[b.dataset.i];if(x.q)act(`بيعة: ${x.n}، ${x.p} ريال`,()=>{x.q--;x.s++})};
+$('rows').onclick=e=>{const r=e.target.dataset.r;if(r){const x=S.l[r];act('عُبئ مخزون '+x.n,()=>x.q=x.m)}};
+$('ord').onclick=()=>{const l=S.l.filter(x=>x.q<=x.m*.34);l.length?copy('السلام عليكم، نحتاج توريد:\n'+l.map(x=>`- ${x.n}: ${x.m-x.q}`).join('\n'),'نُسخ الطلب، أرسله للمورّد'):toast('لا توجد نواقص')};
+}</script></body></html>

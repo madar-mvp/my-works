@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الروضة | مدار</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="madar.css">
+<style>
+:root{--c:#0b5c8a;--s:#c9ebff}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.lane{background:#ffffffb8;border-radius:16px;padding:14px;min-height:300px}.lane h2{display:flex;justify-content:space-between;margin-bottom:10px}
+.kid{display:flex;align-items:center;gap:10px;background:#fff;border:0;border-radius:14px;width:100%;text-align:start;padding:8px;margin-top:8px;min-height:60px;box-shadow:0 2px 0 #0b5c8a33}
+.kid i{font-style:normal;width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#16233a}
+.kid b{display:block}
+@media(max-width:760px){.lanes{grid-template-columns:1fr}.lane{min-height:0}}
+dialog{border:0;border-radius:16px;padding:22px;width:min(440px,calc(100vw - 24px))}dialog::backdrop{background:#0007}dialog .bts{margin-top:12px}dialog h3{font-size:16px;margin-top:16px}
+</style></head><body>
+<main><section class="hero"><div class="w"><div class="head"><div><h1 id="h"></h1><small id="d"></small></div><div class="big" id="n"></div></div><div class="lanes" id="g"></div></div></section>
+<section class="w sec"><h2>اضغط اسم الطفل لتسجيل وصوله أو يومه أو استلامه</h2><p style="margin-top:8px">كل استلام يُسجل باسم الشخص والوقت، ولا يظهر إلا المصرّح لهم.</p></section></main>
+<dialog id="dlg"></dialog>
+<script src="madar.js"></script>
+<script>{
+const L=[['way','لم يصل بعد'],['in','في الروضة'],['out','تم استلامه']],C=['#ffd166','#8ce0c0','#ffb3a7','#c9b8ff','#9ed8ff'];
+start({key:'madar-kg',name:'لوحة الروضة',
+seed:()=>({l:[['تركي','in'],['لين','in'],['عمر','in'],['جنى','way'],['سلمان','in'],['ميرا','out'],['فهد','in'],['وتين','way'],['راكان','in'],['تالا','out'],['ياسر','in'],['حلا','in']].map(([n,s],i)=>({n,s,in:s=='way'?'':'07:'+(20+i*3),by:s=='out'?'الأم':'',at:s=='out'?'11:'+(30+i):'',ate:i%3?'أكل جيداً':'',nap:i%4==1?'نام':''}))}),
+draw(){const c=k=>S.l.filter(x=>x.s==k);$('h').textContent='الأطفال الموجودون الآن';$('d').textContent=today+'، بيانات تجريبية';$('n').innerHTML=c('in').length+`<i>من ${S.l.length}</i>`;
+$('g').innerHTML=L.map(([k,t])=>`<div class="lane"><h2>${t}<span>${c(k).length}</span></h2>${S.l.map((x,i)=>x.s==k?`<button class="kid" data-i="${i}"><i style="background:${C[i%5]}">${x.n[0]}</i><span><b>${x.n}</b><small>${k=='way'?'اضغط لتسجيل الوصول':k=='in'?'وصل '+x.in:`استلمه: ${x.by}، ${x.at}`}</small></span></button>`:'').join('')}</div>`).join('')}});
+const d=$('dlg');let x;
+$('g').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;x=S.l[b.dataset.i];if(x.s=='way')return act('سُجل وصول '+x.n,()=>{x.s='in';x.in=clock()});open()};
+function open(){d.innerHTML=`<h2>${x.n}</h2>`+(x.s=='in'?`<h3>يومه</h3><div class="bts">${['أكل جيداً','أكل قليلاً'].map(v=>`<button data-k="ate" data-v="${v}" aria-pressed="${x.ate==v}">${v}</button>`).join('')}${['نام','لم ينم'].map(v=>`<button data-k="nap" data-v="${v}" aria-pressed="${x.nap==v}">${v}</button>`).join('')}</div><h3>من يستلمه؟</h3><div class="bts">${['الأم','الأب','السائق المصرّح'].map(v=>`<button data-by="${v}">${v}</button>`).join('')}</div>`:`<p>استلمه: ${x.by}، الساعة ${x.at}</p>`)+`<div class="bts" style="margin-top:20px"><button class="p" id="rep">نسخ تقرير اليوم</button><button id="x">إغلاق</button></div>`;if(!d.open)d.showModal();
+$('x').onclick=()=>d.close();$('rep').onclick=()=>{d.close();copy(`تقرير ${x.n} اليوم ${today}:\nالوصول: ${x.in}\nالأكل: ${x.ate||'لم يُسجل'}\nالنوم: ${x.nap||'لم يُسجل'}`+(x.s=='out'?`\nالاستلام: ${x.by} ${x.at}`:''),'نُسخ التقرير لولي الأمر')}}
+d.onclick=e=>{const t=e.target.dataset;if(e.target==d)d.close();if(t.k){act('',()=>x[t.k]=t.v);open()}if(t.by){d.close();act(`استلم ${t.by} الطفل ${x.n}`,()=>{x.s='out';x.by=t.by;x.at=clock()})}};
+$('undo').addEventListener('click',()=>d.close());
+}</script></body></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المعلمة | مدار</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="madar.css">
+<style>
+:root{--c:#1d4a3c;--s:#f4dfb8}
+.board{background:#1d4a3c;color:#fff;border:10px solid #a8703a;border-radius:8px;padding:18px 22px;margin-bottom:22px}
+.board .head{margin:0}
+.desks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.desk{background:#fff;border:0;border-bottom:8px solid #a8703a;min-height:92px;padding:8px;display:grid;align-content:center;font-size:17px}
+.desk small{font-weight:400}.late{background:#ffd166}.abs{background:#e5484d;color:#fff}.no{background:#ffe0d1}
+@media(max-width:600px){.desks{grid-template-columns:repeat(3,1fr);gap:9px}.desk{font-size:15px;padding:4px}}
+</style></head><body>
+<main><section class="hero"><div class="w"><div class="board"><div class="head"><div><h1 id="h"></h1><small id="d"></small></div><div class="big" id="n"></div></div></div><div class="desks" id="g"></div></div></section>
+<section class="w sec"><div class="bar"><h2 id="t"></h2><div class="bts" id="modes"></div></div><div class="bts"><button class="p" id="pick">اختيار طالبة عشوائياً</button><button id="msg">نسخ رسالة لأمهات الغائبات</button></div><p id="who" style="margin-top:16px;font-size:20px;font-weight:600" role="status"></p></section></main>
+<script src="madar.js"></script>
+<script>{
+let mode='att',who='';
+const A={p:'حاضرة',late:'متأخرة',abs:'غائبة'},next={p:'late',late:'abs',abs:'p'},M={att:'الحضور',star:'المشاركة',hw:'الواجب'};
+const tip={att:'اضغطي اسم الطالبة لتغيير حضورها',star:'كل ضغطة تضيف نجمة',hw:'اضغطي لتغيير تسليم الواجب'};
+start({key:'madar-teacher',name:'لوحة المعلمة',
+seed:()=>({l:['نورة','ريم','لمى','جود','سارة','الجوهرة','هند','دانة','شهد','غلا','رهف','ليان'].map((n,i)=>({n,a:i==4?'late':i==7||i==10?'abs':'p',s:[3,1,4,2,0,5,2,0,3,1,0,2][i],hw:![2,7,9,10].includes(i)}))}),
+draw(){const l=S.l,on=l.filter(x=>x.a!='abs').length,hw=l.filter(x=>x.hw).length;
+$('h').textContent={att:'حضور الصف الثاني (أ)',star:'مشاركات اليوم',hw:'تسليم واجب لغتي'}[mode];$('d').textContent=today+'، بيانات تجريبية';
+$('n').innerHTML=mode=='att'?`${on}<i>من ${l.length}</i>`:mode=='hw'?`${hw}<i>من ${l.length}</i>`:`${l.reduce((a,x)=>a+x.s,0)}<i>نجمة</i>`;
+$('t').textContent=tip[mode];
+$('modes').innerHTML=Object.keys(M).map(k=>`<button data-m="${k}" aria-pressed="${k==mode}">${M[k]}</button>`).join('');
+$('g').innerHTML=l.map((x,i)=>`<button class="desk ${mode=='att'?x.a:mode=='hw'&&!x.hw?'no':''}" data-i="${i}">${x.n}<small>${mode=='att'?A[x.a]:mode=='hw'?(x.hw?'سلّمت':'لم تسلّم'):x.s?'★ '+x.s:'بدون نجوم'}</small></button>`).join('')}});
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m){mode=m;B.draw()}};
+$('g').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=S.l[b.dataset.i];act('',()=>{if(mode=='att')x.a=next[x.a];else if(mode=='hw')x.hw=!x.hw;else x.s++})};
+$('pick').onclick=()=>{const p=S.l.filter(x=>x.a!='abs'&&x.n!=who);if(!p.length)return toast('لا توجد طالبات حاضرات');who=p[Math.floor(Math.random()*p.length)].n;$('who').textContent='دور الطالبة: '+who};
+$('msg').onclick=()=>{const a=S.l.filter(x=>x.a=='abs');a.length?copy(a.map(x=>`السلام عليكم، نفيدكم بغياب ابنتكم ${x.n} اليوم ${today}. نرجو إفادتنا بسبب الغياب.`).join('\n\n'),'نُسخت الرسائل، الصقيها في الواتساب'):toast('لا يوجد غياب اليوم')};
+}</script></body></html>

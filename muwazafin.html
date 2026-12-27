@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الموظفين | مدار</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="madar.css">
+<style>
+:root{--c:#0a3fb0;--s:#d5e2ff}
+table{border-collapse:separate;border-spacing:5px;width:100%;min-width:640px}th{font-size:14px;font-weight:600;padding:4px}th.n{text-align:start;min-width:110px}th small{display:block;font-weight:400}
+.now{background:#0a3fb0;color:#fff;border-radius:6px}
+td{padding:0}td button{width:100%;border:0;border-radius:6px;padding:2px;font-size:14px;min-height:46px}
+.w1{background:#0a3fb0;color:#fff}.w2{background:#ffc53d}.w3{background:#e0182d;color:#fff}.w0{background:#ffffff}
+</style></head><body>
+<main><section class="hero"><div class="w"><div class="head"><div><h1>على رأس العمل اليوم</h1><small id="d"></small></div><div class="big" id="n"></div></div><div class="scroll"><table id="g"></table></div></div></section>
+<section class="w sec"><h2 id="t" style="margin-bottom:12px"></h2><div id="rows"></div><p style="margin-top:18px">اضغط أي خانة في الجدول لتغيير حالتها: دوام، إجازة، غياب، راحة.</p></section></main>
+<script src="madar.js"></script>
+<script>{
+const D=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],T=['راحة','دوام','إجازة','غياب'],now=new Date().getDay();
+const day=k=>D[k];
+start({key:'madar-staff',name:'لوحة الموظفين',
+seed:()=>({l:[['أحمد','مبيعات'],['نوف','محاسبة'],['سعود','مستودع'],['منال','موارد بشرية'],['ماجد','توصيل'],['العنود','خدمة عملاء'],['طلال','مبيعات']].map(([n,r],i)=>({n,r,w:D.map((_,k)=>k==5||(k==6&&i%2)?0:i==2&&k==now?3:i==4&&(k==1||k==2)?2:1)})),
+r:[{i:1,a:(now+2)%7,y:'ظرف عائلي'},{i:6,a:(now+3)%7,y:'مراجعة جهة حكومية'},{i:3,a:(now+4)%7,y:'إجازة سنوية'}]}),
+draw(){$('d').textContent=today+'، بيانات تجريبية';$('n').innerHTML=S.l.filter(x=>x.w[now]==1).length+`<i>من ${S.l.length}</i>`;
+$('g').innerHTML='<thead><tr><th class="n">الموظف</th>'+D.map((x,k)=>`<th class="${k==now?'now':''}">${x}</th>`).join('')+'</tr></thead><tbody>'+S.l.map((x,i)=>`<tr><th class="n">${x.n}<small>${x.r}</small></th>${x.w.map((v,k)=>`<td><button class="w${v}" data-i="${i}" data-k="${k}" aria-label="${x.n}، ${D[k]}، ${T[v]}">${T[v]}</button></td>`).join('')}</tr>`).join('')+'</tbody>';
+$('t').textContent=S.r.length?'طلبات إجازة تنتظر موافقتك: '+S.r.length:'لا توجد طلبات إجازة معلّقة';
+$('rows').innerHTML=S.r.map((x,i)=>`<div class="row"><div><b>${S.l[x.i].n}، يوم ${day(x.a)}</b><small>${x.y}</small></div><div class="bts"><button class="p" data-ok="${i}">موافقة</button><button data-no="${i}">رفض</button></div></div>`).join('')}});
+$('g').onclick=e=>{const d=e.target.dataset;if(d.k)act('',()=>{const w=S.l[d.i].w;w[d.k]=(w[d.k]+1)%4})};
+$('rows').onclick=e=>{const d=e.target.dataset;if(d.ok){const r=S.r[d.ok];act(`ووفق على إجازة ${S.l[r.i].n}`,()=>{S.l[r.i].w[r.a]=2;S.r.splice(d.ok,1)})}if(d.no)act('رُفض طلب '+S.l[S.r[d.no].i].n,()=>S.r.splice(d.no,1))};
+}</script></body></html>
