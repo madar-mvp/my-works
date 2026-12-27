@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة طلاقة | مدار</title>
+<link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="madar.css">
+<link rel="stylesheet" href="madar.css?v=3">
 <style>
 :root{--c:#0f6a57;--s:#ffc845}
 .book{background:#fffdf5;border-radius:6px 16px 16px 6px;padding:clamp(18px,3vw,34px);border-bottom:8px solid #d99a10;font-size:clamp(21px,2.8vw,29px);line-height:2.15;font-weight:600}
@@ -15,7 +16,7 @@
 </style></head><body>
 <main><section class="hero"><div class="w"><div class="head"><div><h1>الطفل يقرأ، واللوحة تصحّح كلمة كلمة</h1><small>قصة: العصفور الصغير، بيانات تجريبية</small></div><div class="bts"><button class="p" id="demo">شغّل التجربة</button><button id="mic">اقرأ بصوتك</button></div></div><div class="book" id="g"></div><div class="st"><div><b id="s1">0</b>كلمة صحيحة في الدقيقة</div><div><b id="s2">0%</b>الدقة</div><div><b id="s3">0</b>أخطاء</div></div><p id="live" role="status" style="margin-top:10px;font-weight:600">الأخضر صحيح، والبرتقالي خطأ، والوردي كلمة متروكة</p></div></section>
 <section class="w sec"><h2 style="margin-bottom:12px" id="t"></h2><div id="rows"></div></section></main>
-<script src="madar.js"></script>
+<script src="madar.js?v=3"></script>
 <script>{
 const W='في صَباحٍ جَميلٍ خَرَجَ عُصفورٌ صَغيرٌ مِنْ عُشِّهِ. طارَ فَوقَ الشَّجَرَةِ وَنَظَرَ إلى الحَديقَةِ. رَأى زَهرَةً حَمراءَ وَفَراشَةً مُلَوَّنَةً. فَرِحَ العُصفورُ وَغَرَّدَ بِصَوتٍ عالٍ.'.split(' ');
 const norm=s=>s.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A]/g,'');

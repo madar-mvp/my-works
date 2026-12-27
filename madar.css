@@ -22,3 +22,4 @@ footer{background:var(--c);color:#fff;padding-block:26px}footer a{color:#fff;fon
 #toast{position:fixed;inset-inline:16px;bottom:16px;margin:auto;max-width:460px;background:#111;color:#fff;border-radius:10px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9;box-shadow:0 6px 24px #0005}
 .scroll{overflow-x:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.br{display:flex;align-items:center;gap:10px}.br img{border-radius:9px;background:#fff;padding:3px;flex:none}

@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة الموظفين | مدار</title>
+<link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="madar.css">
+<link rel="stylesheet" href="madar.css?v=3">
 <style>
 :root{--c:#0a3fb0;--s:#d5e2ff}
 table{border-collapse:separate;border-spacing:5px;width:100%;min-width:640px}th{font-size:14px;font-weight:600;padding:4px}th.n{text-align:start;min-width:110px}th small{display:block;font-weight:400}
@@ -15,7 +16,7 @@ td{padding:0}td button{width:100%;border:0;border-radius:6px;padding:2px;font-si
 </style></head><body>
 <main><section class="hero"><div class="w"><div class="head"><div><h1>على رأس العمل اليوم</h1><small id="d"></small></div><div class="big" id="n"></div></div><div class="scroll"><table id="g"></table></div></div></section>
 <section class="w sec"><h2 id="t" style="margin-bottom:12px"></h2><div id="rows"></div><p style="margin-top:18px">اضغط أي خانة في الجدول لتغيير حالتها: دوام، إجازة، غياب، راحة.</p></section></main>
-<script src="madar.js"></script>
+<script src="madar.js?v=3"></script>
 <script>{
 const D=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],T=['راحة','دوام','إجازة','غياب'],now=new Date().getDay();
 const day=k=>D[k];

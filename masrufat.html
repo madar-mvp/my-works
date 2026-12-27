@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة إدارة المصروفات | مدار</title>
+<link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="madar.css">
+<link rel="stylesheet" href="madar.css?v=3">
 <style>
 :root{--c:#24212b;--s:#ffd84a}
 .b{display:grid;grid-template-columns:150px 1fr 150px;gap:14px;align-items:center;padding:7px 0}
@@ -16,7 +17,7 @@ form{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:12px;align-items:en
 </style></head><body>
 <main><section class="hero"><div class="w"><div class="head"><div><h1 id="h"></h1><small id="d"></small></div><div class="big" id="n"></div></div><div id="g"></div></div></section>
 <section class="w sec"><h2 style="margin-bottom:12px">إضافة مصروف</h2><form id="f"><label for="a">المبلغ بالريال<input id="a" type="number" inputmode="decimal" min="1" step="0.01" required></label><label for="c">البند<select id="c"></select></label><label for="o">الوصف<input id="o" maxlength="60" placeholder="مثال: أحبار طابعة"></label><button class="p">إضافة</button></form><div class="bar"><h2>آخر المصروفات</h2><button id="cp">نسخ للإكسل</button></div><div id="rows"></div></section></main>
-<script src="madar.js"></script>
+<script src="madar.js?v=3"></script>
 <script>{
 const C=[['الرواتب',40000],['الإيجار',12000],['المشتريات',12000],['التسويق',4000],['الوقود والصيانة',3000],['الكهرباء والإنترنت',2500]];
 start({key:'madar-expenses',name:'لوحة إدارة المصروفات',
