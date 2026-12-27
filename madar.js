@@ -1,6 +1,5 @@
 // رقم التواصل: اكتبه بالصيغة الدولية بدون + مثل 9665XXXXXXXX
-const PHONE = '';
-const TIKTOK = 'madar.mvp';
+const PHONE = '966566586719';const TIKTOK = 'madar.mvp';
 
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
