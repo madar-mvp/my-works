@@ -3,163 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوحة العقار من مدار</title>
-<meta name="claude:search" content="Arabic right-to-left property management dashboard demo with sample data. Three drawn buildings show every unit as a window coloured by state: paid, late, ending soon or vacant. A person taps a unit to record a payment, renew a contract, lease it or copy a reminder, and filters or searches the unit list. Rental tracker, real estate office system.">
+<title>أعمال عبدالله الشهري</title>
+<meta name="description" content="نماذج حية تجربها الآن: لوحة لإدارة العقار، ومنصة تربط المزارع بالفنادق، ونظام يقيس قراءة الأطفال.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1626);--ink:light-dark(#0f2747,#f2f6fa);--mut:light-dark(#53616f,#a5b3c2);--line:light-dark(#d5dbe1,#2a3a4e);--wall:light-dark(#dff1ec,#17323a);--win:light-dark(#0f2747,#d5e6f2);--winT:light-dark(#fff,#0f2747);--red:#e4002b;--amb:#ffb400;--redT:light-dark(#c90026,#ff5c78)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Alexandria,"Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+body{margin:0;background:#fff;color:#0f2747;font:17px/1.7 Alexandria,"Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}h1,h2{font-weight:800;line-height:1.25}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border-radius:6px;border:1.5px solid var(--ink);background:none;padding:6px 16px;font-weight:600}
-button.p{background:#0b7a63;border-color:#0b7a63;color:#fff}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-input,select{min-height:44px;width:100%;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);padding:6px 12px}
-small{font-size:13px;color:var(--mut)}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.in{max-width:1200px;margin:auto;padding-inline:max(18px,4vw)}
+header{padding-block:36px 30px}
+h1{font-size:clamp(32px,5vw,52px)}header p{font-size:18px;margin-top:8px;max-width:56ch}
+section{padding-block:clamp(36px,5vw,68px)}
+section .in{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,64px);align-items:center}
+section:nth-of-type(even) .in{grid-template-columns:7fr 5fr}section:nth-of-type(even) .pic{order:-1}
+h2{font-size:clamp(28px,3.6vw,42px)}
+section p{margin-top:12px;max-width:46ch}
+ul{margin:14px 0 0;padding-inline-start:22px}li{margin-block:4px}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;margin-top:22px;border-radius:8px;font-weight:600;text-decoration:none}
+:focus-visible{outline:3px solid #ff8a3d;outline-offset:3px}
+.pic{display:block;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px #0004}
+.pic img{display:block;width:100%;height:auto}
+.aqar{background:#0f2747;color:#fff}.aqar .go{background:#fff;color:#0f2747}
+.jana{background:#b8f5d0;color:#0b0d0c}.jana .go{background:#0b0d0c;color:#fff}
+.tal{background:#ffc845;color:#22304d}.tal .go{background:#0f7a63;color:#fff}
+.book{background:#fffdf7;color:#22304d;padding:clamp(20px,4vw,40px);font-size:clamp(22px,3vw,32px);line-height:2.1;font-weight:600}
+.book span{border-radius:8px;padding:2px 8px}
+.ok{background:#def5e7;color:#1b7a43}.er{background:#ffe6d6;color:#b83c08;text-decoration:underline wavy}.no{background:#fff0b3}
+.book small{display:block;font-size:15px;font-weight:400;line-height:1.7;margin-top:14px}
+footer{padding-block:44px 56px}footer a{color:#0b7a63;font-weight:600}
+footer h2{font-size:28px}footer p{margin-top:8px}
+@media(max-width:800px){section .in,section:nth-of-type(even) .in{grid-template-columns:1fr}section:nth-of-type(even) .pic{order:0}}
 </style>
 </head>
 <body>
-
-<style>
-header{background:#0f2747;color:#fff}
-header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
-header b{font-size:20px;font-weight:800}
-header button{border-color:#666;font-size:14px}
-.top{padding-block:24px 8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
-.top h1{font-size:clamp(26px,3.6vw,36px)}
-.top strong{color:var(--redT);font-weight:800;font-size:clamp(40px,8vw,76px);line-height:1;font-variant-numeric:tabular-nums}
-.top strong i{font-style:normal;font-size:.3em;margin-inline-start:.3em}
-</style>
-<header><div class="w"><span><b>مدار</b> <span style="opacity:.7">| لوحة العقار</span></span><button id="reset">إعادة البيانات</button></div></header>
+<header class="in"><h1>أعمال عبدالله الشهري</h1><p>أنظمة ومنصات تفتح من المتصفح وتجربها بنفسك. كلها نماذج أولية ببيانات تجريبية.</p></header>
 <main>
-<section class="w top">
-  <div><h1 id="head"></h1><small>بيانات تجريبية للعرض، والأسماء غير حقيقية</small></div>
-  <strong id="sum"></strong>
-</section>
-
-<style>
-.city{display:grid;grid-template-columns:4fr 4fr 3fr;gap:clamp(12px,3vw,44px);align-items:end;border-bottom:10px solid var(--ink);padding-top:16px}
-.bld{background:var(--wall);padding:14px 12px 0;position:relative;border-top:10px solid var(--ink)}
-.bld h2{font-size:16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.bld h2 span{font-weight:400;font-size:13px;color:var(--mut)}
-.wins{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:8px}
-.win{min-height:62px;padding:2px;border:0;border-radius:3px 3px 0 0;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;border-bottom:5px solid color-mix(in srgb,var(--ink) 35%,var(--wall));transition:transform .15s}
-.win:hover{transform:translateY(-3px)}
-.win.dim{opacity:.18}
-.ok{background:var(--win);color:var(--winT)}.late{background:var(--red);color:#fff}.soon{background:var(--amb);color:#111}.vac{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--mut)}
-.door{width:46px;height:44px;margin:14px auto 0;background:var(--ink);border-radius:23px 23px 0 0}
-@media(max-width:760px){.city{grid-template-columns:1fr;gap:22px}.win{min-height:50px}.door{height:26px;width:36px;border-radius:18px 18px 0 0}}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1.5px solid var(--line)}
-.keys button{border:0;border-radius:0;text-align:start;padding:14px 12px;display:grid;align-content:start;border-bottom:5px solid transparent;font-weight:400}
-.keys button[aria-pressed=true]{border-bottom-color:var(--ink)}
-.keys b{font-size:clamp(24px,4vw,38px);line-height:1.2;font-weight:800}
-.keys span{display:flex;align-items:center;gap:8px;font-size:14px}
-.keys span::before{content:"";width:14px;height:14px;border-radius:2px;background:var(--k);box-shadow:var(--s,none);flex:none}
-@media(max-width:600px){.keys{grid-template-columns:1fr 1fr}}
-</style>
-<section class="w"><div class="city" id="city"></div><div class="keys" id="keys" role="group" aria-label="تصفية الوحدات حسب الحالة"></div></section>
-
-<style>
-.list{padding-block:28px 56px}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
-.bar h2{font-size:24px}
-.bar div{display:flex;gap:10px;flex:1 1 320px;max-width:520px}
-.row{display:grid;grid-template-columns:76px 1.4fr 1.6fr 1fr auto;gap:6px 18px;align-items:center;padding:14px 0;border-top:1.5px solid var(--line)}
-.row .n{font-weight:800;border-radius:4px;text-align:center;padding:8px 4px;min-height:44px;border:0}
-.row b{display:block;font-weight:600}
-.row .m{font-weight:800;font-variant-numeric:tabular-nums}
-.r{color:var(--redT);font-weight:600}
-@media(max-width:760px){.row{grid-template-columns:64px 1fr auto}.row .st{grid-column:2/4}.row .m{grid-column:2}.row .a{grid-column:3}}
-</style>
-<section class="w list">
-  <div class="bar"><h2 id="lt"></h2><div><input id="q" type="search" placeholder="ابحث باسم المستأجر أو رقم الوحدة" aria-label="بحث"><button id="copy" style="flex:none">نسخ للإكسل</button></div></div>
-  <div id="rows"></div>
-</section>
+<section class="aqar"><div class="in">
+  <div><h2>لوحة العقار</h2><p>كل وحدة شباك في عمارتها، ولونه يقول لك من تأخر ومن عقده قرب ينتهي.</p><ul><li>تسجيل الدفعات وتجديد العقود</li><li>تأجير الوحدات الشاغرة</li><li>رسالة تذكير جاهزة للمستأجر</li></ul><a class="go" href="aqar.html">جرّب لوحة العقار</a></div>
+  <a class="pic" href="aqar.html"><img src="aqar.jpg" width="1264" height="780" alt="لوحة العقار تعرض ثلاث عمارات ملونة حسب حالة كل وحدة"></a>
+</div></section>
+<section class="jana"><div class="in">
+  <div><h2>جنى</h2><p>منصة تربط المزارع بالفنادق والمطاعم، بالعربية والإنجليزية، ومصممة للسوق القطري.</p><ul><li>لوحة للمزرعة تستقبل الطلبات</li><li>سوق للمشتري مع اقتراح الكمية</li><li>أرقام تتحدث مع كل طلب</li></ul><a class="go" href="https://jana-mvp.netlify.app/">جرّب جنى</a></div>
+  <a class="pic" href="https://jana-mvp.netlify.app/"><img src="jana.jpg" width="1264" height="780" alt="سوق المشترين في منصة جنى"></a>
+</div></section>
+<section class="tal"><div class="in">
+  <div><h2>طلاقة</h2><p>تسمع الطفل وهو يقرأ بصوت عالٍ، وتلوّن كل كلمة، ثم تعطي المعلم مستوى كل طالب.</p><ul><li>قياس سرعة القراءة ودقتها</li><li>أسئلة فهم بعد كل نص</li><li>لوحة للمعلم وتقرير لولي الأمر</li></ul><a class="go" href="https://claude.ai/artifact/XhKuqqSRXQCfVbDsNLt2tC">جرّب طلاقة</a></div>
+  <div class="pic book" role="img" aria-label="مثال لجملة قرأها طفل وتلونت كلماتها"><span class="ok">خرج</span> <span class="ok">عصفور</span> <span class="er">صغير</span> <span class="ok">من</span> <span class="no">عشه</span> وطار فوق الشجرة<small>الأخضر قراءة صحيحة، والبرتقالي خطأ، والأصفر الكلمة الحالية</small></div>
+</div></section>
 </main>
-
-<style>
-dialog{width:min(480px,calc(100vw - 24px));border:0;border-top:10px solid var(--ink);background:var(--bg);color:var(--ink);padding:20px;border-radius:0 0 8px 8px}
-dialog::backdrop{background:#000a}
-dialog h2{font-size:26px}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:16px 0}dt{color:var(--mut)}dd{margin:0;font-weight:600}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-form label{display:block;margin-top:12px;font-size:14px}
-#toast{position:fixed;inset-inline:16px;bottom:16px;margin:auto;max-width:460px;background:#0f2747;color:#fff;border:1px solid #555;border-radius:8px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9}
-#toast button{border-color:#888;font-size:14px}
-</style>
-<dialog id="dlg" aria-labelledby="dt"></dialog>
-<div id="toast" role="status" hidden><span></span><button id="undo">تراجع</button></div>
-
-<script>{
-const $=i=>document.getElementById(i),KEY='madar-aqar-1';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const pd=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)};
-const plus=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
-const addM=(s,n)=>{const d=pd(s),k=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(k,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)};
-const now=()=>iso(new Date()),diff=s=>Math.round((pd(s)-pd(now()))/864e5);
-const df=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}),fd=s=>df.format(pd(s));
-const nf=n=>Math.round(n).toLocaleString('en-US');
-const cnt=(n,o,t,f,m)=>n==1?o:n==2?t:n%100>=3&&n%100<=10?n+' '+f:n+' '+m;
-const days=n=>cnt(n,'يوم واحد','يومين','أيام','يوماً'),units=n=>n?cnt(n,'وحدة واحدة','وحدتين','وحدات','وحدة'):'لا وحدات';
-
-// [رقم، نوع، مستأجر، إيجار سنوي، أيام حتى الدفعة، أيام حتى نهاية العقد]
-const B=[['عمارة النخيل',4,[[301,'شقة','فهد السالم',32000,41,221],[302,'شقة','',30000],[303,'شقة','نورة الحربي',32000,-12,168],[304,'شقة','ماجد العمري',34000,66,336],[201,'شقة','سعد القحطاني',30000,12,102],[202,'شقة','هند الزهراني',30000,71,251],[203,'شقة','خالد المطيري',31000,-34,56],[204,'شقة','ريم الغامدي',32000,28,298],[101,'محل','مغسلة الصفوة',48000,75,165],[102,'محل','صيدلية الحي',60000,33,303],[103,'مكتب','',36000],[104,'مكتب','مكتب إنجاز',36000,19,19]]],
-['مجمع الواحة',3,[[31,'مكتب','شركة رواسي',54000,-5,175],[32,'مكتب','عيادة الابتسامة',72000,64,244],[33,'مكتب','',50000],[21,'مكتب','مؤسسة البيان',52000,38,38],[22,'مكتب','محاماة الرشيد',58000,80,350],[23,'مكتب','تصميم أفق',46000,22,202],[11,'معرض','معرض الديار',120000,69,339],[12,'معرض','مفروشات لين',110000,47,317],[13,'محل','قهوة ركن',64000,-19,161]]],
-['فلل الياسمين',2,[[3,'فيلا','أبو تركي',85000,73,253],[4,'فيلا','عبدالعزيز الشمري',88000,30,30],[1,'فيلا','',90000],[2,'فيلا','سلطان العتيبي',85000,51,321]]]];
-const seed=()=>{const t=now(),u=[],p=[];B.forEach(([,,l],b)=>l.forEach(([n,k,who,rent,d,e])=>{const x={id:b+'-'+n,b,n,k,who,rent,due:who?plus(t,d):'',end:who?plus(t,e):''};u.push(x);if(who&&d>60)p.push([addM(x.due,-3),rent/4])}));return{u,p}};
-let S,f='all',back=null,tm;
-try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
-if(!S?.u?.length)S=seed();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const st=x=>!x.who?'vac':diff(x.due)<0?'late':diff(x.end)<=60?'soon':'ok';
-const lab={vac:'شاغرة',late:'دفعة متأخرة',soon:'عقد ينتهي قريباً',ok:'منتظمة'};
-const inst=x=>x.rent/4;
-const line=x=>{const s=st(x);if(s=='vac')return'شاغرة، المطلوب '+nf(x.rent)+' ريال سنوياً';if(s=='late')return`<span class="r">متأخرة ${days(-diff(x.due))}</span>`;const e=diff(x.end);if(s=='soon')return e<0?'<span class="r">انتهى العقد</span>':e==0?'العقد ينتهي اليوم':'العقد ينتهي بعد '+days(e);const d=diff(x.due);return d?'الدفعة القادمة بعد '+days(d):'الدفعة مستحقة اليوم'};
-
-function draw(){
-  const g=k=>S.u.filter(x=>st(x)==k),late=g('late'),sum=late.reduce((a,x)=>a+inst(x),0);
-  $('head').textContent=late.length?'دفعات متأخرة على '+units(late.length):'لا توجد دفعات متأخرة اليوم';
-  $('sum').innerHTML=nf(sum)+'<i>ريال</i>';
-  $('city').innerHTML=B.map(([name,c],b)=>{const l=S.u.filter(x=>x.b==b);return`<div class="bld"><h2>${name}<span>${l.filter(x=>x.who).length} من ${l.length} مؤجرة</span></h2><div class="wins" style="--c:${c}">${l.map(x=>`<button class="win ${st(x)}${f!='all'&&f!=st(x)?' dim':''}" data-u="${x.id}" aria-label="${name}، وحدة ${x.n}، ${lab[st(x)]}">${x.n}</button>`).join('')}</div><div class="door"></div></div>`}).join('');
-  const got=S.p.filter(([d])=>{const n=diff(d);return n<=0&&n>-30}).reduce((a,x)=>a+x[1],0);
-  $('keys').innerHTML=[['late','متأخرة','--k:var(--red)'],['soon','تنتهي خلال 60 يوماً','--k:var(--amb)'],['vac','شاغرة','--k:var(--bg);--s:inset 0 0 0 2px var(--mut)'],['ok','منتظمة','--k:var(--win)']].map(([k,t,c])=>`<button data-f="${k}" aria-pressed="${f==k}"><span style="${c}">${t}</span><b>${g(k).length}</b></button>`).join('');
-  const q=$('q').value.trim(),o={late:0,soon:1,vac:2,ok:3};
-  const l=S.u.filter(x=>(f=='all'||st(x)==f)&&(!q||(x.who+' '+x.n+' '+x.k+' '+B[x.b][0]).includes(q))).sort((a,b)=>o[st(a)]-o[st(b)]||(a.due<b.due?-1:1));
-  $('lt').innerHTML=(f=='all'?'كل الوحدات':lab[f])+` <small>المحصّل آخر 30 يوماً: ${nf(got)} ريال</small>`;
-  $('rows').innerHTML=l.map(x=>{const s=st(x);return`<div class="row"><button class="n ${s}" data-u="${x.id}" aria-label="تفاصيل الوحدة ${x.n}">${x.n}</button><div><b>${esc(x.who||x.k+' للإيجار')}</b><small>${B[x.b][0]}، ${x.k}</small></div><div class="st">${line(x)}</div><div class="m">${x.who?nf(inst(x))+' ريال':''}</div><div class="a">${s=='late'?`<button class="p" data-pay="${x.id}">تسجيل الدفع</button>`:`<button data-u="${x.id}">${s=='soon'?'تجديد':s=='vac'?'تأجير':'التفاصيل'}</button>`}</div></div>`}).join('')||'<p style="padding:24px 0">لا توجد نتائج. غيّر البحث أو ألغِ التصفية.</p>';
-}
-function toast(t,u){$('toast').hidden=false;$('toast').firstChild.textContent=t;$('undo').hidden=!u;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,6000)}
-function act(t,fn){back=JSON.stringify(S);fn();save();draw();if($('dlg').open)$('dlg').close();toast(t,1)}
-const find=i=>S.u.find(x=>x.id==i);
-const pay=x=>act(`سُجلت دفعة ${x.who}: ${nf(inst(x))} ريال`,()=>{S.p.push([now(),inst(x)]);x.due=addM(x.due,3)});
-async function clip(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch{toast('تعذّر النسخ من هذا المتصفح')}}
-function show(x){
-  const s=st(x),d=$('dlg');
-  d.innerHTML=`<h2 id="dt">${x.k} ${x.n}، ${B[x.b][0]}</h2>`+(x.who?`<dl><dt>المستأجر</dt><dd>${esc(x.who)}</dd><dt>الحالة</dt><dd>${line(x)}</dd><dt>الدفعة</dt><dd>${nf(inst(x))} ريال كل 3 أشهر</dd><dt>الاستحقاق</dt><dd>${fd(x.due)}</dd><dt>نهاية العقد</dt><dd>${fd(x.end)}</dd></dl><div class="acts"><button class="p" id="d-pay">تسجيل الدفع</button><button id="d-ren">تجديد سنة</button><button id="d-msg">نسخ رسالة تذكير</button><button id="d-out">إخلاء الوحدة</button><button id="d-x">إغلاق</button></div>`
-  :`<form id="fm"><label for="who">اسم المستأجر</label><input id="who" required maxlength="40"><label for="rent">الإيجار السنوي بالريال</label><input id="rent" type="number" inputmode="numeric" min="1000" step="500" required value="${x.rent}"><label for="from">بداية العقد</label><input id="from" type="date" required value="${now()}"><div class="acts"><button class="p">حفظ العقد</button><button type="button" id="d-x">إغلاق</button></div></form>`);
-  d.showModal();$('d-x').onclick=()=>d.close();
-  if(x.who){$('d-pay').onclick=()=>pay(x);
-    $('d-ren').onclick=()=>act('جُدد عقد '+x.who+' سنة',()=>x.end=addM(x.end,12));
-    $('d-out').onclick=()=>act('أُخليت الوحدة '+x.n,()=>Object.assign(x,{who:'',due:'',end:''}));
-    $('d-msg').onclick=()=>{d.close();clip(`السلام عليكم ${x.who}، نذكركم بدفعة إيجار ${x.k} رقم ${x.n} في ${B[x.b][0]} بمبلغ ${nf(inst(x))} ريال، تاريخ استحقاقها ${fd(x.due)}. شكراً لكم.`,'نُسخت رسالة التذكير، الصقها في الواتساب')};
-  }else $('fm').onsubmit=e=>{e.preventDefault();const w=$('who').value.trim(),r=+$('rent').value,a=$('from').value;if(!w)return;act('أُجرت الوحدة '+x.n+' إلى '+w,()=>Object.assign(x,{who:w,rent:r,due:a,end:plus(addM(a,12),-1)}))};
-}
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
-  if(d.u)show(find(d.u));else if(d.pay)pay(find(d.pay));else if(d.f){f=f==d.f?'all':d.f;draw();document.querySelector(`[data-f="${d.f}"]`).focus()}});
-$('dlg').addEventListener('click',e=>{if(e.target==$('dlg'))$('dlg').close()});
-$('q').oninput=draw;
-$('undo').onclick=()=>{if(back){S=JSON.parse(back);back=null;save();draw()}$('toast').hidden=true};
-$('reset').onclick=()=>{f='all';$('q').value='';act('عادت البيانات التجريبية',()=>S=seed())};
-$('copy').onclick=()=>clip([['العقار','الوحدة','النوع','المستأجر','الحالة','الإيجار السنوي','الاستحقاق','نهاية العقد'],...S.u.map(x=>[B[x.b][0],x.n,x.k,/^[=+@-]/.test(x.who)?"'"+x.who:x.who,lab[st(x)],x.rent,x.due,x.end])].map(r=>r.join('\t')).join('\n'),'نُسخ الجدول، الصقه في إكسل');
-const h=window.claude?.hot;h?.snapshot?.(()=>({q:$('q').value,f}));
-const start=d=>{if(d?.q)$('q').value=d.q;if(d?.f)f=d.f;draw()};
-h?.ready?h.ready(start):start(h?.data);
-}</script>
+<footer class="in"><h2>عندك فكرة أو ملف إكسل يتعبك؟</h2><p>راسلني على تيك توك: <a href="https://www.tiktok.com/@madar.mvp" dir="ltr">@madar.mvp</a></p></footer>
 </body>
 </html>
